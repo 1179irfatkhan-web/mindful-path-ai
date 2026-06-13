@@ -1,0 +1,144 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-mood-happy: var(--mood-happy);
+  --color-mood-neutral: var(--mood-neutral);
+  --color-mood-sad: var(--mood-sad);
+  --color-mood-stressed: var(--mood-stressed);
+  --color-mood-burnout: var(--mood-burnout);
+}
+
+/* Calming teal/violet on deep navy — default dark, soothing glassmorphism */
+:root {
+  --radius: 0.875rem;
+
+  --background: oklch(0.18 0.04 260);
+  --foreground: oklch(0.96 0.01 250);
+
+  --card: oklch(0.24 0.045 260 / 0.6);
+  --card-foreground: oklch(0.96 0.01 250);
+  --popover: oklch(0.22 0.045 260);
+  --popover-foreground: oklch(0.96 0.01 250);
+
+  --primary: oklch(0.78 0.13 195);            /* teal */
+  --primary-foreground: oklch(0.18 0.04 260);
+  --secondary: oklch(0.32 0.06 280 / 0.7);
+  --secondary-foreground: oklch(0.96 0.01 250);
+  --muted: oklch(0.28 0.04 260 / 0.6);
+  --muted-foreground: oklch(0.72 0.03 250);
+  --accent: oklch(0.7 0.15 290);               /* violet */
+  --accent-foreground: oklch(0.98 0.005 250);
+  --destructive: oklch(0.68 0.22 25);
+  --destructive-foreground: oklch(0.98 0.005 250);
+
+  --border: oklch(0.98 0.005 250 / 0.08);
+  --input: oklch(0.98 0.005 250 / 0.1);
+  --ring: oklch(0.78 0.13 195 / 0.6);
+
+  --chart-1: oklch(0.78 0.13 195);
+  --chart-2: oklch(0.7 0.15 290);
+  --chart-3: oklch(0.82 0.14 160);
+  --chart-4: oklch(0.78 0.16 50);
+  --chart-5: oklch(0.7 0.18 350);
+
+  --mood-happy: oklch(0.85 0.16 95);
+  --mood-neutral: oklch(0.78 0.05 250);
+  --mood-sad: oklch(0.7 0.12 250);
+  --mood-stressed: oklch(0.75 0.16 40);
+  --mood-burnout: oklch(0.68 0.2 20);
+
+  --gradient-aurora: radial-gradient(
+      ellipse 80% 50% at 20% 0%,
+      oklch(0.78 0.13 195 / 0.25),
+      transparent 60%
+    ),
+    radial-gradient(ellipse 70% 60% at 100% 30%, oklch(0.7 0.15 290 / 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, oklch(0.82 0.14 160 / 0.18), transparent 60%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.78 0.13 195), oklch(0.7 0.15 290));
+  --shadow-glow: 0 10px 40px -10px oklch(0.78 0.13 195 / 0.35);
+}
+
+.dark {
+  /* same palette — app is dark-first */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    background-image: var(--gradient-aurora);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family:
+      "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: color-mix(in oklab, var(--card) 65%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--color-border);
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 0.04),
+      0 10px 30px -12px oklch(0 0 0 / 0.55);
+  }
+  .glass-strong {
+    background: color-mix(in oklab, var(--card) 85%, transparent);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--color-border);
+  }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
